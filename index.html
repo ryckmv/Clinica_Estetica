@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Estética — Beleza Natural & Resultados Reais</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:     '#F8F7F5',
+            'cream-2': '#EFEDE9',
+            graphite:  '#2C2C2C',
+            'graphite-light': '#5A5A5A',
+            gold:      '#B8924A',
+            'gold-light': '#D4AF72',
+            champagne: '#E8D5B0',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8F7F5;
+      color: #2C2C2C;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Signature element: linha dourada ──────────────────── */
+    .gold-rule {
+      display: block;
+      width: 48px;
+      height: 1.5px;
+      background: #B8924A;
+      margin: 0 auto 1.5rem;
+    }
+    .gold-rule-left {
+      display: block;
+      width: 48px;
+      height: 1.5px;
+      background: #B8924A;
+      margin: 0 0 1.5rem;
+    }
+
+    /* ─── Section padding ───────────────────────────────────── */
+    .section { padding: 96px 0; }
+    .section-sm { padding: 72px 0; }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #F8F7F5 0%, #EFEDE9 60%, #E8D5B0 100%);
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,74,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,74,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #B8924A;
+      border: 1px solid #B8924A;
+      padding: 6px 16px;
+      margin-bottom: 2rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: #2C2C2C;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: #B8924A;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #5A5A5A;
+      max-width: 480px;
+      line-height: 1.85;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #B8924A;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      text-decoration: none;
+      transition: background .25s ease, transform .2s ease, box-shadow .25s ease;
+      box-shadow: 0 4px 24px rgba(184,146,74,.25);
+    }
+    .btn-primary:hover {
+      background: #9A7A3C;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(184,146,74,.35);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid #B8924A;
+      color: #B8924A;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: background .22s ease, color .22s ease;
+    }
+    .btn-outline:hover { background: #B8924A; color: #fff; }
+
+    /* ─── DORES ─────────────────────────────────────────────── */
+    .pain-card {
+      border: 1px solid #E4DFDA;
+      padding: 36px 28px;
+      background: #fff;
+      transition: border-color .22s, box-shadow .22s;
+    }
+    .pain-card:hover {
+      border-color: #B8924A;
+      box-shadow: 0 6px 28px rgba(184,146,74,.1);
+    }
+    .pain-icon {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: #F0EAE0;
+      color: #B8924A;
+      font-size: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ─── TRATAMENTOS ───────────────────────────────────────── */
+    #tratamentos { background: #EFEDE9; }
+    .treatment-card {
+      background: #F8F7F5;
+      padding: 44px 36px;
+      border-bottom: 2px solid transparent;
+      transition: border-color .22s, box-shadow .22s, transform .22s;
+      cursor: default;
+    }
+    .treatment-card:hover {
+      border-bottom-color: #B8924A;
+      box-shadow: 0 12px 40px rgba(44,44,44,.08);
+      transform: translateY(-4px);
+    }
+    .treatment-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: #E8D5B0;
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+
+    /* ─── SOBRE ─────────────────────────────────────────────── */
+    .credential-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B8924A;
+      border: 1px solid #E8D5B0;
+      padding: 8px 16px;
+      margin: 4px 4px 4px 0;
+    }
+
+    /* ─── DEPOIMENTOS ───────────────────────────────────────── */
+    #depoimentos { background: #2C2C2C; color: #F8F7F5; }
+    .testimonial-card {
+      border: 1px solid rgba(184,146,74,.25);
+      padding: 36px 32px;
+      transition: border-color .22s;
+    }
+    .testimonial-card:hover { border-color: #B8924A; }
+    .stars { color: #B8924A; font-size: .8rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: rgba(184,146,74,.2);
+      line-height: .6;
+      display: block;
+      margin-bottom: .4rem;
+    }
+    .testimonial-text {
+      font-size: 0.88rem;
+      color: #CFCCC8;
+      line-height: 1.85;
+      font-style: italic;
+      margin-bottom: 1.4rem;
+    }
+    .testimonial-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #B8924A;
+    }
+    .testimonial-detail {
+      font-size: 0.7rem;
+      color: #7A7775;
+    }
+
+    /* ─── PHOTO PLACEHOLDER ─────────────────────────────────── */
+    .photo-placeholder {
+      background: linear-gradient(135deg, #E8D5B0 0%, #D4AF72 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4/5;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B8924A' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .photo-icon {
+      font-size: 5rem;
+      color: rgba(255,255,255,.5);
+      position: relative;
+      z-index: 1;
+    }
+    .photo-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(44,44,44,.85);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+    }
+
+    /* ─── FAQ ───────────────────────────────────────────────── */
+    #faq { background: #fff; }
+    .faq-item { border-bottom: 1px solid #E4DFDA; }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2C2C2C;
+      gap: 16px;
+      user-select: none;
+    }
+    .faq-question:hover { color: #B8924A; }
+    .faq-icon {
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem;
+      transition: transform .3s ease, background .2s ease, color .2s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+    }
+    .faq-answer.open { max-height: 400px; padding-bottom: 20px; }
+    .faq-answer p { font-size: .875rem; color: #5A5A5A; line-height: 1.9; }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: #B8924A;
+      color: #fff;
+      border-color: #B8924A;
+    }
+
+    /* ─── RODAPÉ ────────────────────────────────────────────── */
+    footer { background: #1E1E1E; color: #A0A0A0; }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #F8F7F5;
+      font-weight: 400;
+    }
+    .footer-link { color: #7A7775; font-size: .8rem; transition: color .2s; text-decoration: none; }
+    .footer-link:hover { color: #B8924A; }
+
+    /* ─── Floating WhatsApp ─────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      z-index: 9999;
+      text-decoration: none;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,.5);
+    }
+
+    /* ─── Reveal on scroll ──────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Nav ───────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(248,247,245,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,146,74,.15);
+    }
+    .nav-link {
+      font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+      color: #5A5A5A; text-decoration: none; transition: color .2s;
+    }
+    .nav-link:hover { color: #B8924A; }
+
+    @media (max-width: 640px) {
+      .section { padding: 72px 0; }
+      .hero-headline { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════════════════════════ -->
+  <nav>
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <span class="footer-logo text-xl">Dra. Ana Luz</span>
+      <div class="hidden md:flex items-center gap-8">
+        <a class="nav-link" href="#tratamentos">Tratamentos</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#depoimentos">Depoimentos</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="btn-primary text-xs py-3 px-6" href="https://wa.me/seunumerodelefone">Agendar</a>
+      </div>
+      <a class="md:hidden text-gold text-xl" href="https://wa.me/seunumerodelefone">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1. HERO
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="max-w-6xl mx-auto px-6 pt-24 pb-16 grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Texto -->
+      <div>
+        <span class="hero-tag">Medicina Estética Avançada</span>
+        <h1 class="hero-headline mb-6">
+          Você de volta<br/>
+          a ser <em>você mesma,</em><br/>
+          com mais leveza.
+        </h1>
+        <p class="hero-sub mb-10">
+          Resultados que respeitam a sua identidade. Sem exageros, sem artificialidade —
+          apenas a versão mais descansada e confiante de quem você já é.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://wa.me/seunumerodelefone" class="btn-primary text-center">
+            Quero Agendar Minha Avaliação Gratuita
+          </a>
+          <a href="#tratamentos" class="btn-outline text-center">Ver Tratamentos</a>
+        </div>
+        <p class="mt-8 text-xs text-graphite-light font-medium tracking-widest uppercase">
+          <i class="fa-solid fa-circle-check text-gold mr-2"></i>Avaliação 100% gratuita e sem compromisso
+        </p>
+      </div>
+
+      <!-- Visual decorativo -->
+      <div class="hidden md:block relative">
+        <div class="relative" style="aspect-ratio:1/.95">
+          <!-- Moldura decorativa -->
+          <div class="absolute inset-0 border border-champagne" style="transform:translate(14px,14px);"></div>
+          <div class="photo-placeholder rounded-none" style="height:100%;">
+            <i class="fas fa-user-doctor photo-icon"></i>
+            <span class="photo-label">Foto da Especialista</span>
+          </div>
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-8 -left-8 bg-white border border-champagne p-5 shadow-lg"
+             style="min-width:200px;">
+          <div class="flex items-center gap-3">
+            <div style="width:40px;height:40px;" class="rounded-full bg-cream-2 flex items-center justify-center text-gold text-lg flex-shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <p class="font-display text-sm text-graphite font-semibold leading-tight">+2.000</p>
+              <p class="text-xs text-graphite-light font-medium mt-.5">pacientes atendidas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2. PROBLEMAS / DORES
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="dores">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <span class="gold-rule"></span>
+        <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-3">Você se identifica?</p>
+        <h2 class="font-display text-3xl md:text-4xl font-medium text-graphite">
+          Algumas preocupações que<br class="hidden md:block"/>
+          chegam até nós todos os dias
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1 -->
+        <div class="pain-card reveal" style="transition-delay:.05s">
+          <div class="pain-icon"><i class="fa-solid fa-face-tired"></i></div>
+          <h3 class="font-display text-lg font-medium text-graphite mb-2">
+            "Parece que envelheço mais rápido do que deveria."
+          </h3>
+          <p class="text-sm text-graphite-light leading-relaxed">
+            Linhas de expressão, sulcos e aquela sensação de rosto "pesado" mesmo após uma boa noite de sono.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pain-card reveal" style="transition-delay:.1s">
+          <div class="pain-icon"><i class="fa-solid fa-sun"></i></div>
+          <h3 class="font-display text-lg font-medium text-graphite mb-2">
+            "Manchas e tom irregular me incomodam muito."
+          </h3>
+          <p class="text-sm text-graphite-light leading-relaxed">
+            Melasma, manchas solares ou pele sem luminosidade que nenhum filtro de maquiagem resolve de verdade.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pain-card reveal" style="transition-delay:.15s">
+          <div class="pain-icon"><i class="fa-solid fa-person-dress"></i></div>
+          <h3 class="font-display text-lg font-medium text-graphite mb-2">
+            "Não me sinto bem com meu corpo mesmo me cuidando."
+          </h3>
+          <p class="text-sm text-graphite-light leading-relaxed">
+            Flacidez, celulite e acúmulo de gordura localizada que resistem a dieta e exercício.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pain-card reveal" style="transition-delay:.2s">
+          <div class="pain-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="font-display text-lg font-medium text-graphite mb-2">
+            "Tenho medo de parecer diferente de mim mesma."
+          </h3>
+          <p class="text-sm text-graphite-light leading-relaxed">
+            O medo de resultados artificiais é real — e é exatamente o que nos move a trabalhar com naturalidade acima de tudo.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       3. TRATAMENTOS
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="tratamentos">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <span class="gold-rule"></span>
+        <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-3">Nossos Serviços</p>
+        <h2 class="font-display text-3xl md:text-4xl font-medium text-graphite">
+          Protocolos personalizados<br class="hidden md:block"/>
+          para cada história
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Facial / Injetáveis -->
+        <div class="treatment-card reveal" style="transition-delay:.05s">
+          <div class="treatment-num">01</div>
+          <span class="gold-rule-left"></span>
+          <h3 class="font-display text-xl font-medium text-graphite mb-2">Facial & Injetáveis</h3>
+          <p class="text-xs text-gold font-semibold tracking-widest uppercase mb-4">Toxina · Preenchimento · Bioestimuladores</p>
+          <p class="text-sm text-graphite-light leading-relaxed mb-6">
+            Recupere o volume natural, suavize linhas de expressão e redefina contornos — tudo com a mão leve de quem entende que beleza não grita.
+          </p>
+          <ul class="space-y-2 text-sm text-graphite-light">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Toxina botulínica terapêutica e estética</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Preenchimento labial e contorno facial</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Bioestimuladores de colágeno</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Fios de sustentação</li>
+          </ul>
+        </div>
+
+        <!-- Tecnologias -->
+        <div class="treatment-card reveal" style="transition-delay:.1s">
+          <div class="treatment-num">02</div>
+          <span class="gold-rule-left"></span>
+          <h3 class="font-display text-xl font-medium text-graphite mb-2">Tecnologias & Lasers</h3>
+          <p class="text-xs text-gold font-semibold tracking-widest uppercase mb-4">Laser · Radiofrequência · Luz Intensa</p>
+          <p class="text-sm text-graphite-light leading-relaxed mb-6">
+            Equipamentos de última geração que estimulam a renovação da pele por dentro — manchas, textura irregular e flacidez cedendo lugar à luminosidade real.
+          </p>
+          <ul class="space-y-2 text-sm text-graphite-light">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Laser fracionado CO₂ e não ablativo</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Radiofrequência microagulhada (Morpheus)</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Luz Intensa Pulsada (IPL) para manchas</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Microagulhamento com fatores de crescimento</li>
+          </ul>
+        </div>
+
+        <!-- Corporal -->
+        <div class="treatment-card reveal" style="transition-delay:.15s">
+          <div class="treatment-num">03</div>
+          <span class="gold-rule-left"></span>
+          <h3 class="font-display text-xl font-medium text-graphite mb-2">Tratamentos Corporais</h3>
+          <p class="text-xs text-gold font-semibold tracking-widest uppercase mb-4">Gordura · Celulite · Flacidez</p>
+          <p class="text-sm text-graphite-light leading-relaxed mb-6">
+            Protocolos corporais que respeitam o seu biotipo, reduzem medidas com segurança e devolvem a firmeza que o tempo e as mudanças do corpo levaram.
+          </p>
+          <ul class="space-y-2 text-sm text-graphite-light">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Criolipólise e ultrassom focalizado</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Radiofrequência corporal e HIFEM</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Carboxiterapia e mesoterapia corporal</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-minus text-gold mt-1 text-xs flex-shrink-0"></i> Drenagem linfática endoscópica</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-12 reveal">
+        <a href="https://wa.me/seunumerodelefone" class="btn-primary">
+          Quero saber qual tratamento é ideal para mim
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4. SOBRE / AUTORIDADE
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="sobre" style="background:#fff;">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+
+        <!-- Foto da Especialista -->
+        <div class="reveal relative">
+          <div class="absolute inset-0 border border-champagne" style="transform:translate(-12px,-12px);z-index:0;"></div>
+          <div class="photo-placeholder relative z-10" style="max-height:540px;">
+            <i class="fas fa-user-doctor photo-icon"></i>
+            <span class="photo-label">Substitua pela sua foto</span>
+          </div>
+        </div>
+
+        <!-- Texto institucional -->
+        <div class="reveal" style="transition-delay:.1s">
+          <span class="gold-rule-left"></span>
+          <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-3">Quem cuida de você</p>
+          <h2 class="font-display text-3xl md:text-4xl font-medium text-graphite mb-6">
+            Dra. Ana Luz<br/>
+            <span class="text-xl text-graphite-light font-normal">Médica Especialista em Dermatologia Estética</span>
+          </h2>
+          <p class="text-sm text-graphite-light leading-relaxed mb-4">
+            Com mais de 12 anos de prática clínica e formação em instituições de referência no Brasil e no exterior, a Dra. Ana Luz acredita que o papel da medicina estética é revelar — não transformar radicalmente.
+          </p>
+          <p class="text-sm text-graphite-light leading-relaxed mb-8">
+            Cada protocolo começa por uma escuta atenta: entender a sua rotina, suas inseguranças e o resultado que faz sentido para a sua vida. A técnica vem depois — e ela existe para servir à você, não ao contrário.
+          </p>
+
+          <!-- Credenciais -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="credential-badge"><i class="fa-solid fa-certificate text-xs"></i> CRM 000000</span>
+            <span class="credential-badge"><i class="fa-solid fa-graduation-cap text-xs"></i> Residência USP</span>
+            <span class="credential-badge"><i class="fa-solid fa-globe text-xs"></i> Fellowship EUA</span>
+            <span class="credential-badge"><i class="fa-solid fa-star text-xs"></i> SBD Membro</span>
+          </div>
+
+          <a href="https://wa.me/seunumerodelefone" class="btn-primary">
+            Agendar Avaliação Gratuita
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       5. DEPOIMENTOS
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="depoimentos">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <span class="gold-rule" style="background:#B8924A;"></span>
+        <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color:#B8924A;">O que dizem nossas pacientes</p>
+        <h2 class="font-display text-3xl md:text-4xl font-medium" style="color:#F8F7F5;">
+          Histórias reais,<br class="hidden md:block"/>
+          resultados que respeitam você
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="testimonial-card reveal" style="transition-delay:.05s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            Tinha muito medo de fazer toxina e sair com aquela "cara de plástico". A Dra. Ana entendeu exatamente o que eu queria: parecer descansada. O resultado ficou tão natural que só eu sei que fiz.
+          </p>
+          <p class="testimonial-name">Camila R.</p>
+          <p class="testimonial-detail">Toxina botulínica · São Paulo, SP</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:.1s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            Lutei contra o melasma por anos sem resultado. Depois do protocolo com laser e despigmentantes, minha pele ficou uniforme de verdade. Hoje saio sem maquiagem com confiança.
+          </p>
+          <p class="testimonial-name">Fernanda L.</p>
+          <p class="testimonial-detail">Protocolo despigmentante · Campinas, SP</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:.15s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            O atendimento é completamente diferente de outras clínicas. Ninguém tentou me vender nada. A doutora avaliou, explicou cada passo e me disse o que eu realmente precisava. Isso faz toda a diferença.
+          </p>
+          <p class="testimonial-name">Beatriz M.</p>
+          <p class="testimonial-detail">Bioestimuladores · Rio de Janeiro, RJ</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:.2s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            Fiz criolipólise e radiofrequência após minha segunda gravidez. Três sessões depois, recuperei a firmeza que eu achava que nunca voltaria. Recomendo de olhos fechados.
+          </p>
+          <p class="testimonial-name">Juliana P.</p>
+          <p class="testimonial-detail">Tratamento corporal · Belo Horizonte, MG</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:.25s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            Estava com medo da agulha no lábio. A Dra. Ana foi tão cuidadosa que mal senti. O resultado ficou lindo, proporcional ao meu rosto. Nada do que eu via nas redes sociais e temia.
+          </p>
+          <p class="testimonial-name">Mariana T.</p>
+          <p class="testimonial-detail">Preenchimento labial · Curitiba, PR</p>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:.3s">
+          <span class="stars">★★★★★</span>
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">
+            Agendei a avaliação sem expectativas e saí com um plano completo e clareza sobre cada etapa. Nunca me senti pressionada. É raro encontrar esse cuidado genuíno com a paciente.
+          </p>
+          <p class="testimonial-name">Carolina S.</p>
+          <p class="testimonial-detail">Avaliação & Fios PDO · Florianópolis, SC</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       6. FAQ
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="faq">
+    <div class="max-w-3xl mx-auto px-6">
+
+      <div class="text-center mb-14 reveal">
+        <span class="gold-rule"></span>
+        <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-3">Suas dúvidas</p>
+        <h2 class="font-display text-3xl md:text-4xl font-medium text-graphite">
+          Perguntas frequentes
+        </h2>
+      </div>
+
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Os procedimentos doem? Como é a sensação?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>A maioria dos procedimentos estéticos é bem tolerada. Para injetáveis, utilizamos anestésicos tópicos e técnicas de aplicação que minimizam o desconforto. Lasers e tecnologias têm a sensação descrita pela maioria das pacientes como leves "pixeladas" ou calor pontual, sempre controlado. Avaliamos o limiar de sensibilidade de cada paciente antes de iniciar qualquer protocolo.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Como é feita a escolha do tratamento ideal para mim?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Na sua consulta de avaliação gratuita, a Dra. Ana Luz faz uma análise clínica completa da pele e do corpo, ouve suas principais queixas e objetivos e — somente então — sugere um protocolo personalizado. Nada é prescrito antes de entender quem você é e o que faz sentido para a sua vida. Você não sai da consulta com um "pacote", mas com um plano claro e transparente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Vou parecer diferente ou "artificial" após os procedimentos?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Esta é a preocupação mais comum entre novas pacientes — e também nosso maior compromisso. Nossa filosofia é "less is more": trabalhamos com doses conservadoras, técnicas precisas e revisão de resultados para garantir que você pareça descansada, saudável e naturalmente bonita. Jamais priorizamos quantidade de produto em detrimento da qualidade do resultado.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quantas sessões são necessárias para ver resultado?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Depende do tratamento e da sua condição de base. Injetáveis geralmente entregam resultados visíveis em 7 a 14 dias após uma única sessão. Tecnologias como laser e radiofrequência trabalham com ciclos de renovação celular: a maioria das pacientes percebe melhora progressiva entre 3 e 6 sessões mensais. Durante a avaliação, você receberá uma previsão realista do seu protocolo específico.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quais são as formas de pagamento disponíveis?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Aceitamos cartões de crédito em até 12x, débito, Pix e transferência bancária. Oferecemos condições especiais para pacientes que optam por protocolos completos com pagamento à vista. Nossa equipe apresenta todas as opções de forma transparente antes de qualquer compromisso — sem surpresas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>A avaliação inicial é mesmo gratuita e sem compromisso?</span>
+            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Sim, completamente. A consulta de avaliação não gera nenhum custo e não cria qualquer obrigação de contratar. Acreditamos que a decisão sobre cuidar da sua beleza precisa ser feita com calma, informação e confiança — e não sob pressão. Você pode ir para casa, pensar, e nos retornar quando se sentir pronta.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CTA FINAL
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section-sm" style="background:linear-gradient(135deg,#2C2C2C 0%,#1a1a1a 100%);">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+      <span class="gold-rule"></span>
+      <h2 class="font-display text-3xl md:text-4xl font-medium mb-4" style="color:#F8F7F5;">
+        Pronta para se reconhecer<br/>no espelho?
+      </h2>
+      <p class="text-sm mb-10" style="color:#A0A0A0;line-height:1.9;">
+        Agende sua avaliação gratuita agora. Sem compromisso,<br/>
+        sem pressão — só você, a Dra. Ana e um plano feito para sua história.
+      </p>
+      <a href="https://wa.me/seunumerodelefone" class="btn-primary inline-flex items-center gap-3 text-base py-5 px-10">
+        <i class="fab fa-whatsapp text-xl"></i>
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RODAPÉ
+  ══════════════════════════════════════════════════════════════ -->
+  <footer class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-10 mb-12">
+
+        <!-- Marca -->
+        <div>
+          <span class="footer-logo block mb-4">Dra. Ana Luz</span>
+          <p class="text-xs leading-relaxed" style="color:#7A7775;max-width:220px;">
+            Medicina estética com propósito: revelar a melhor versão de você.
+          </p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="footer-link text-lg"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-link text-lg"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/seunumerodelefone" class="footer-link text-lg"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Endereço & Horário -->
+        <div>
+          <p class="text-xs font-semibold tracking-widest uppercase mb-4" style="color:#B8924A;">Localização</p>
+          <p class="text-xs leading-relaxed" style="color:#7A7775;">
+            Rua das Acácias, 1200 — Sala 42<br/>
+            Jardim Europa · São Paulo, SP<br/>
+            CEP 01400-000
+          </p>
+          <p class="text-xs leading-relaxed mt-4" style="color:#7A7775;">
+            <strong style="color:#A0A0A0;">Seg–Sex:</strong> 08h às 19h<br/>
+            <strong style="color:#A0A0A0;">Sáb:</strong> 09h às 14h
+          </p>
+        </div>
+
+        <!-- Registro & Links -->
+        <div>
+          <p class="text-xs font-semibold tracking-widest uppercase mb-4" style="color:#B8924A;">Informações</p>
+          <div class="space-y-2">
+            <p class="text-xs" style="color:#7A7775;"><i class="fa-solid fa-id-card mr-2" style="color:#B8924A;"></i>CRM-SP 000000 | CRBM 000000</p>
+            <a href="tel:+5511900000000" class="footer-link flex items-center gap-2 text-xs">
+              <i class="fa-solid fa-phone" style="color:#B8924A;"></i> (11) 90000-0000
+            </a>
+            <a href="mailto:contato@draanaluzestetica.com.br" class="footer-link flex items-center gap-2 text-xs">
+              <i class="fa-solid fa-envelope" style="color:#B8924A;"></i> contato@draanaluzestetica.com.br
+            </a>
+          </div>
+          <div class="mt-6 space-y-1">
+            <a href="#" class="footer-link block text-xs">Política de Privacidade</a>
+            <a href="#" class="footer-link block text-xs">Termos de Uso</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Linha divisória dourada -->
+      <div style="height:1px;background:rgba(184,146,74,.2);margin-bottom:2rem;"></div>
+
+      <p class="text-center text-xs" style="color:#4A4A4A;">
+        © 2024 Dra. Ana Luz — Medicina Estética. Todos os direitos reservados.<br/>
+        <span style="color:#3A3A3A;">Este site tem caráter informativo e não substitui avaliação médica presencial.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       BOTÃO FLUTUANTE WHATSAPP
+  ══════════════════════════════════════════════════════════════ -->
+  <a href="https://wa.me/seunumerodelefone" class="wa-float" title="Fale conosco pelo WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT: FAQ Accordion + Reveal on Scroll
+  ══════════════════════════════════════════════════════════════ -->
+  <script>
+    /* ── FAQ Accordion ─────────────────────────────────────── */
+    function toggleFaq(questionEl) {
+      const item   = questionEl.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('active');
+
+      // Fecha todos
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('active');
+        i.querySelector('.faq-answer').classList.remove('open');
+      });
+
+      // Abre o clicado (se estava fechado)
+      if (!isOpen) {
+        item.classList.add('active');
+        answer.classList.add('open');
+      }
+    }
+
+    /* ── Reveal on Scroll ──────────────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
